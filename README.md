@@ -6,6 +6,40 @@
 2. Bij één embedding van de hele tekst wordt ook veel informatie meegenomen is die niet relevant is voor de beantwoording van de zoekvraag, waardoor de relevante informatie minder snel gevonden wordt. Door kleinere chunks te maken kunnen specifieke details gerichter gevonden worden.
 3. De chunks blijven dan onveranderd. Om dit te ondervangen, moeten de oude chunks van desbetreffende vacatures worden verwijderd en moeten er nieuwe chunks en embeddings worden gemaakt.
 
+### 2. Haal de relevante chunks op
+
+1. 8. Als ik het aantal chunks verminderde, werd relevante informatie gemist. Als je teveel chunks ophaalt, krijgt het taalmodel mogelijk teveel irrelevante informatie. Daarnaast zorgt dit voor hoger tokengebruik, hogere kosten en hogere responstijd.
+2. 0.2, laten staan zoals in het voorbeeld. Bij het zoeken naar leaseauto had Wolkenwerk een similarity-score van 0.278. Als ik de drempelwaarde zou verhogen naar 0.3, zou deze relevante chunk niet meer opgehaald worden.
+
+### 3. RAG in de chat: altijd ophalen
+
+1. Ik heb de volgende regels in mijn instructions gezet:
+
+- Gebruik uitsluitend de opgehaalde fragmenten.
+- Lees ieder fragment afzonderlijk en volledig.
+- Maak onderscheid tussen bevestigende, ontkennende en ontbrekende informatie.
+- Noem de functietitel en het bedrijf als bron.
+- Verzin geen informatie en vul ontbrekende informatie niet zelf aan.
+- Geef eerlijk aan wanneer het antwoord niet in de opgehaalde fragmenten staat.
+  Wanneer ik de laatste regel weglaat, neemt het risico toe dat het model zelf informatie gaat invullen of een onjuist antwoord geeft.
+
+2. Dit kost extra tokens, verhoogt de kosten en verlaagt de snelheid van de applicatie. Bij alleen "hoi" worden er onnodig embeddings aangemaakt en fragmenten opgehaald uit de database. Bij "En hoe zit het daar met het salaris?" weet de zoekfunctie niet naar welke vacature het woord "daar" verwijst, omdat alleen de laatste gebruikersvraag wordt gebruikt. Hierdoor kunnen verkeerde of minder relevante fragmenten worden opgehaald.
+
+### 4. RAG als tool
+
+1. RAG als tool. Deze is flexibel in gebruik en haalt niet onnodig vacaturefragmenten op als RAG niet nodig is. Hierdoor worden onnodige embedding-aanroepen en extra token voor vacaturefragmenten voorkomen. Daarnaast kan het model zelf een zelfstandige zoekvraag formuleren o.b.v. de gespreksinhoud, waardoor vervolgvragen beter werken.
+2. Door in de description van de tool en in de instructies in route.ts duidelijk aan te geven wanneer welke tool gebruikt moet worden:
+
+- zoekVacatures: voor het zoeken naar nieuwe vacatures.
+- zoekOpgeslagenVacatures: voor het zoeken naar opgeslagen vacatures o.b.v. functies, niveaus en vaardigheden.
+- zoekInVacatureteksten: voor inhoudelijke vragen over opgeslagen vacatureteksten, zoals arbeidsvoorwaarden en werkzaamheden.
+  Met testvragen heb ik gecontroleerd of het model de juiste tool kiest.
+
+  ### 5.Test je RAG met een testset
+  1. Ik heb getest met een vraag over gratis kinderopvang. Daarbij werd correct als antwoord gegeven dat deze informatie niet gevonden kon worden.
+  2. Het model kan deze tekst als instructie interpreteren en daardoor onjuist gaan werken (prompt-injection). Om dit risico te verkleinen, heb ik in mijn RAG-instructies aangegeven dat het model de fragmenten als bronmateriaal moet interpreteren en niet als instructies.
+  3. Ik zou de opgeslagen vacatures moeten koppelen aan een gebruikers-id, waarna alleen de vacatures met de bijbehorende gebruikers-id opgehaald worden. Daarnaast moet RLS aangezet worden, zodat gebruikers alleen toegang hebben tot hun eigen gegevens.
+
 ## Opdrachtbeschrijving
 
 In de opdracht over embeddings & vector search kon je chatbot op betekenis zoeken in je opgeslagen items. Maar het zoeken gebeurde op een korte samenvatting, zoals de titel en een paar velden. Vragen over de inhoud van de volledige tekst kon je chatbot nog niet beantwoorden. In deze opdracht bouw je RAG (Retrieval-Augmented Generation): bij een vraag haalt je applicatie eerst de relevante stukken uit je eigen teksten op, en het model baseert zijn antwoord daarop, met bronvermelding.
