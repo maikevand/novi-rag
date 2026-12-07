@@ -41,7 +41,7 @@ export default function VacatureKaart({ vacature, onSluiten }: VacatureKaartProp
                 <dd>{vacature.salarisMax === null ? 'Niet vermeld' : `€ ${vacature.salarisMax}`}</dd>
 
                 <dt className="font-semibold">Vaardigheden</dt>
-                <dd>{vacature.vaardigheden.length > 0 ? vacature.vaardigheden.join(', ') : 'Geen'}</dd>
+                <dd>{vacature.vaardigheden?.length > 0 ? vacature.vaardigheden.join(', ') : 'Geen'}</dd>
 
                 <dt className="font-semibold">Thuiswerken</dt>
                 <dd>{vacature.remote ? 'Ja' : 'Nee'}</dd>

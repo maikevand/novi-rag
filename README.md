@@ -1,3 +1,11 @@
+## Antwoorden op de vragen
+
+### 1. Knip je teksten in chunks en sla ze op
+
+1. Tijdens de les hebben we geoefend met verschillende chunkgroottes en overlaps. Met 400 tekens blijft de context behouden (bv. functie-eisen, werkzaamheden, salaris), zonder dat de chunk te veel verschillende onderwerpen bevat. De overlap van 100 tekens (25%) zorgt ervoor dat samenhangende informatie bij het opdelen van de tekst minder snel verloren gaat.
+2. Bij één embedding van de hele tekst wordt ook veel informatie meegenomen is die niet relevant is voor de beantwoording van de zoekvraag, waardoor de relevante informatie minder snel gevonden wordt. Door kleinere chunks te maken kunnen specifieke details gerichter gevonden worden.
+3. De chunks blijven dan onveranderd. Om dit te ondervangen, moeten de oude chunks van desbetreffende vacatures worden verwijderd en moeten er nieuwe chunks en embeddings worden gemaakt.
+
 ## Opdrachtbeschrijving
 
 In de opdracht over embeddings & vector search kon je chatbot op betekenis zoeken in je opgeslagen items. Maar het zoeken gebeurde op een korte samenvatting, zoals de titel en een paar velden. Vragen over de inhoud van de volledige tekst kon je chatbot nog niet beantwoorden. In deze opdracht bouw je RAG (Retrieval-Augmented Generation): bij een vraag haalt je applicatie eerst de relevante stukken uit je eigen teksten op, en het model baseert zijn antwoord daarop, met bronvermelding.
@@ -133,6 +141,7 @@ Noteer per vraag of het ophalen klopte, of het antwoord klopte, en wat je hebt a
 <summary>Extra uitdaging 🚀</summary>
 
 Voeg een paar eigen markdown-documenten toe, zoals een FAQ of handleiding van je applicatie, en laat je chatbot daar ook vragen over beantwoorden. Bedenk hoe je die documenten knipt: per kop werkt bij markdown vaak beter dan op lengte.
+
 </details>
 
 > **Beantwoord daarna de volgende vragen:**
@@ -146,4 +155,5 @@ Voeg een paar eigen markdown-documenten toe, zoals een FAQ of handleiding van je
 Lever de link naar de repository in met jouw werkende Next.js-applicatie. In de `README.md` staan jouw antwoorden op de reflectievragen, je SQL-functie, je gekozen chunkgrootte, overlap, drempelwaarde en maximum, en je testset met de resultaten uit onderdeel 5.
 
 **Let op:** lever je API-keys nooit in. Dit geldt voor je OpenAI API-key, je Supabase secret key en de key van je externe API. Neem deze niet op in je broncode, README.md, screenshots of Git-repository. De applicatie moet de sleutels uit `.env.local` lezen.
+
 # novi-rag

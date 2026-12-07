@@ -7,7 +7,7 @@ import { maakChunks } from '@/lib/vacature/chunks';
 import { EMBEDDING_MODEL } from '@/lib/vacature/embedding';
 
 // Een vraag waarvan het antwoord in één zin van de tekst staat
-const VRAAG = 'Krijg je een leaseauto?';
+const VRAAG = 'Heb ik ervaring als schipper nodig?';
 
 // Een lange tekst. Deze vacature is verzonnen.
 const TEKST =
@@ -25,10 +25,10 @@ const TEKST =
 
 // Drie groottes met overlap, en één keer zonder overlap. Houd de overlap kleiner dan de helft van de grootte.
 const INSTELLINGEN = [
-    { grootte: 300, overlap: 100 },
-    { grootte: 800, overlap: 150 },
-    { grootte: 1500, overlap: 150 },
-    { grootte: 800, overlap: 0 },
+    { grootte: 400, overlap: 150 },
+    // { grootte: 800, overlap: 150 },
+    // { grootte: 1500, overlap: 150 },
+    // { grootte: 800, overlap: 0 },
 ];
 
 export async function GET() {
