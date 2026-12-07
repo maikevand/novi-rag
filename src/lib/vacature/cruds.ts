@@ -1,3 +1,4 @@
+import "server-only";
 // Toegevoegd: aparte functie in src/lib die een gecontroleerde vacature opslaat, zoals saveChat() bij de chatgeschiedenis
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 import type { Vacature } from "@/lib/vacature/schema";
@@ -12,6 +13,9 @@ const MATCH_THRESHOLD = 0.3;
 const MATCH_COUNT = 5;
 
 // TODO (RAG): kies een drempelwaarde en een maximum aantal chunks voor het ophalen, door te testen met echte vragen
+// RAG: instellingen voor het zoeken in chunks
+const CHUNK_MATCH_THRESHOLD = 0.2;
+const CHUNK_MATCH_COUNT = 8;
 
 export async function saveVacature(vacature: Vacature, tekst: string) {
   const supabase = createSupabaseServerClient();
@@ -45,6 +49,31 @@ export async function saveVacature(vacature: Vacature, tekst: string) {
 
 // TODO (RAG): maak een functie zoekInChunks(vraag) die een embedding maakt van de vraag
 //             en met supabase.rpc() je SQL-functie voor de chunks aanroept
+
+// RAG: relevante chunks ophalen bij een zoekvraag
+export async function zoekInChunks(vraag: string) {
+  const supabase = createSupabaseServerClient();
+
+  const embedding = await maakEmbedding(vraag);
+
+  // RAG: drempelwaarde en maximum gekozen na vijf zoektests.
+  // Bij "leaseauto" scoort Wolkenwerk 0.278.
+  // Een drempel van 0.3 zou deze relevante chunk uitsluiten.
+  // Bij de vraag over thuiswerken zijn 8 chunks nodig
+  // om informatie van alle zes bedrijven op te halen.
+  // De test over gratis kinderopvang toont aan dat een hoge
+  // similarity-score niet altijd betekent dat een chunk
+  // het antwoord bevat. Het taalmodel moet dit beoordelen.
+  const { data, error } = await supabase.rpc("match_vacature_chunks", {
+    query_embedding: JSON.stringify(embedding),
+    match_threshold: CHUNK_MATCH_THRESHOLD,
+    match_count: CHUNK_MATCH_COUNT,
+  });
+
+  if (error) throw error;
+
+  return data;
+}
 
 // Les 13: zoeken op betekenis via de SQL-functie match_vacatures, met een optioneel filter op niveau
 export async function zoekOpBetekenis(

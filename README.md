@@ -6,6 +6,11 @@
 2. Bij één embedding van de hele tekst wordt ook veel informatie meegenomen is die niet relevant is voor de beantwoording van de zoekvraag, waardoor de relevante informatie minder snel gevonden wordt. Door kleinere chunks te maken kunnen specifieke details gerichter gevonden worden.
 3. De chunks blijven dan onveranderd. Om dit te ondervangen, moeten de oude chunks van desbetreffende vacatures worden verwijderd en moeten er nieuwe chunks en embeddings worden gemaakt.
 
+### 2. Haal de relevante chunks op
+
+1. 8. Als ik het aantal chunks verminderde, werd relevante informatie gemist. Als je teveel chunks ophaalt, krijgt het taalmodel mogelijk teveel irrelevante informatie. Daarnaast zorgt dit voor hoger tokengebruik, hogere kosten en hogere responstijd.
+2. 0.2, laten staan zoals in het voorbeeld. Bij het zoeken naar leaseauto had Wolkenwerk een similarity-score van 0.278. Als ik de drempelwaarde zou verhogen naar 0.3, zou deze relevante chunk niet meer opgehaald worden.
+
 ## Opdrachtbeschrijving
 
 In de opdracht over embeddings & vector search kon je chatbot op betekenis zoeken in je opgeslagen items. Maar het zoeken gebeurde op een korte samenvatting, zoals de titel en een paar velden. Vragen over de inhoud van de volledige tekst kon je chatbot nog niet beantwoorden. In deze opdracht bouw je RAG (Retrieval-Augmented Generation): bij een vraag haalt je applicatie eerst de relevante stukken uit je eigen teksten op, en het model baseert zijn antwoord daarop, met bronvermelding.
