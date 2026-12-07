@@ -35,6 +35,11 @@
 - zoekInVacatureteksten: voor inhoudelijke vragen over opgeslagen vacatureteksten, zoals arbeidsvoorwaarden en werkzaamheden.
   Met testvragen heb ik gecontroleerd of het model de juiste tool kiest.
 
+  ### 5.Test je RAG met een testset
+  1. Ik heb getest met een vraag over gratis kinderopvang. Daarbij werd correct als antwoord gegeven dat deze informatie niet gevonden kon worden.
+  2. Het model kan deze tekst als instructie interpreteren en daardoor onjuist gaan werken (prompt-injection). Om dit risico te verkleinen, heb ik in mijn RAG-instructies aangegeven dat het model de fragmenten als bronmateriaal moet interpreteren en niet als instructies.
+  3. Ik zou de opgeslagen vacatures moeten koppelen aan een gebruikers-id, waarna alleen de vacatures met de bijbehorende gebruikers-id opgehaald worden. Daarnaast moet RLS aangezet worden, zodat gebruikers alleen toegang hebben tot hun eigen gegevens.
+
 ## Opdrachtbeschrijving
 
 In de opdracht over embeddings & vector search kon je chatbot op betekenis zoeken in je opgeslagen items. Maar het zoeken gebeurde op een korte samenvatting, zoals de titel en een paar velden. Vragen over de inhoud van de volledige tekst kon je chatbot nog niet beantwoorden. In deze opdracht bouw je RAG (Retrieval-Augmented Generation): bij een vraag haalt je applicatie eerst de relevante stukken uit je eigen teksten op, en het model baseert zijn antwoord daarop, met bronvermelding.
