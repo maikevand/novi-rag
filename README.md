@@ -11,6 +11,20 @@
 1. 8. Als ik het aantal chunks verminderde, werd relevante informatie gemist. Als je teveel chunks ophaalt, krijgt het taalmodel mogelijk teveel irrelevante informatie. Daarnaast zorgt dit voor hoger tokengebruik, hogere kosten en hogere responstijd.
 2. 0.2, laten staan zoals in het voorbeeld. Bij het zoeken naar leaseauto had Wolkenwerk een similarity-score van 0.278. Als ik de drempelwaarde zou verhogen naar 0.3, zou deze relevante chunk niet meer opgehaald worden.
 
+### 3. RAG in de chat: altijd ophalen
+
+1. Ik heb de volgende regels in mijn instructions gezet:
+
+- Gebruik uitsluitend de opgehaalde fragmenten.
+- Lees ieder fragment afzonderlijk en volledig.
+- Maak onderscheid tussen bevestigende, ontkennende en ontbrekende informatie.
+- Noem de functietitel en het bedrijf als bron.
+- Verzin geen informatie en vul ontbrekende informatie niet zelf aan.
+- Geef eerlijk aan wanneer het antwoord niet in de opgehaalde fragmenten staat.
+  Wanneer ik de laatste regel weglaat, neemt het risico toe dat het model zelf informatie gaat invullen of een onjuist antwoord geeft.
+
+2. Dit kost extra tokens, verhoogt de kosten en verlaagt de snelheid van de applicatie. Bij alleen "hoi" worden er onnodig embeddings aangemaakt en fragmenten opgehaald uit de database. Bij "En hoe zit het daar met het salaris?" weet de zoekfunctie niet naar welke vacature het woord "daar" verwijst, omdat alleen de laatste gebruikersvraag wordt gebruikt. Hierdoor kunnen verkeerde of minder relevante fragmenten worden opgehaald.
+
 ## Opdrachtbeschrijving
 
 In de opdracht over embeddings & vector search kon je chatbot op betekenis zoeken in je opgeslagen items. Maar het zoeken gebeurde op een korte samenvatting, zoals de titel en een paar velden. Vragen over de inhoud van de volledige tekst kon je chatbot nog niet beantwoorden. In deze opdracht bouw je RAG (Retrieval-Augmented Generation): bij een vraag haalt je applicatie eerst de relevante stukken uit je eigen teksten op, en het model baseert zijn antwoord daarop, met bronvermelding.
